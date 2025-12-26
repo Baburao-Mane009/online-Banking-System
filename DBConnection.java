@@ -9,13 +9,13 @@ public class DBConnection {
 
     public static Connection getConnection() throws SQLException {
         try {
-            // ✅ Explicitly load MySQL JDBC driver
+      
             Class.forName("com.mysql.cj.jdbc.Driver");
         } catch (ClassNotFoundException e) {
             throw new SQLException("MySQL JDBC Driver not found!", e);
         }
 
-        // ✅ Create and return the database connection
+        /
         return DriverManager.getConnection(URL, USER, PASSWORD);
     }
 }

@@ -3,13 +3,13 @@ import java.util.Scanner;
 
 public class AdminDAO {
 
-    // ✅ Admin authentication (using String password)
+   
     public static boolean authenticate(String username, String password) {
-        // ✅ Static login credentials
+        
         return username.equals("sanket") && password.equals("admin456");
     }
 
-    // ✅ Admin menu
+   
     public static void adminMenu(Scanner sc) throws SQLException {
         while (true) {
             System.out.println("\n===== Admin Menu =====");
@@ -37,7 +37,7 @@ public class AdminDAO {
         }
     }
 
-    // ✅ Show all account details
+   
     private static void viewAllAccounts() throws SQLException {
         String sql = "SELECT account_no, name, balance, status FROM accounts";
         try (Connection conn = DBConnection.getConnection();
@@ -55,7 +55,7 @@ public class AdminDAO {
         }
     }
 
-    // ✅ Show all transactions
+    
     private static void viewAllTransactions() throws SQLException {
         String sql = "SELECT * FROM transition ORDER BY txn_id DESC";
         try (Connection conn = DBConnection.getConnection();
@@ -75,7 +75,7 @@ public class AdminDAO {
         }
     }
 
-    // ✅ Delete account
+    
     private static void deleteAccount(long accountNo) throws SQLException {
         String sql = "DELETE FROM accounts WHERE account_no = ?";
         try (Connection conn = DBConnection.getConnection();

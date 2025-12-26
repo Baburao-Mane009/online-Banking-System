@@ -2,7 +2,7 @@ import java.sql.*;
 
 public class TransactionViewer {
 
-    // static method so it can be called directly: TransactionViewer.printTransactions(accNo);
+   
     public static void printTransactions(long accountNo) {
         String sql = "SELECT * FROM transition WHERE account_no = ? ORDER BY txn_id DESC";
 
@@ -21,7 +21,7 @@ public class TransactionViewer {
                 String type = rs.getString("type");
                 double amount = rs.getDouble("amount");
                 long target = rs.getLong("target_account");
-                Timestamp time = rs.getTimestamp("date_time"); // ✅ correct column name
+                Timestamp time = rs.getTimestamp("date_time"); 
 
                 System.out.println("Account No: " + acc);
                 System.out.println("Type: " + type);

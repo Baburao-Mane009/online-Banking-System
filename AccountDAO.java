@@ -6,13 +6,13 @@ import java.util.Random;
 
 public class AccountDAO {
 
-    // ✅ Method to create a new account
+   
     public long createAccount(String name, int pin, double initialDeposit) throws SQLException {
         Connection conn = null;
         PreparedStatement pstmt = null;
         try {
-            conn = DBConnection.getConnection(); // Get database connection
-            long accountNo = generateAccountNumber(); // Generate account number
+            conn = DBConnection.getConnection(); 
+            long accountNo = generateAccountNumber(); 
 
             String sql = "INSERT INTO accounts(account_no, name, pin, balance, status) VALUES (?, ?, ?, ?, 'ACTIVE')";
             pstmt = conn.prepareStatement(sql);
@@ -37,15 +37,15 @@ public class AccountDAO {
         }
     }
 
-    // ✅ Generate a unique random account number
+   
     private long generateAccountNumber() {
         Random rnd = new Random();
-        long base = 1000000000L; // 10-digit start
-        long add = Math.abs(rnd.nextLong()) % 9000000000L; // Add random number
+        long base = 1000000000L; 
+        long add = Math.abs(rnd.nextLong()) % 9000000000L;
         return base + add;
     }
 
-    // ✅ Authenticate account login
+   
     public boolean authenticate(long accountNo, int pin) throws SQLException {
         String sql = "SELECT pin, status FROM accounts WHERE account_no = ?";
         try (Connection conn = DBConnection.getConnection();
@@ -64,7 +64,7 @@ public class AccountDAO {
         }
     }
 
-    // ✅ Get balance
+   
     public double getBalance(long accountNo) throws SQLException {
         String sql = "SELECT balance FROM accounts WHERE account_no = ?";
         try (Connection conn = DBConnection.getConnection();
@@ -80,7 +80,6 @@ public class AccountDAO {
         }
     }
 
-    // ✅ Update balance
     public void updateBalance(Connection conn, long accountNo, double newBalance) throws SQLException {
         String sql = "UPDATE accounts SET balance = ? WHERE account_no = ?";
         try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
